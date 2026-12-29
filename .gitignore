@@ -1,0 +1,4 @@
+node_modules/
+.dshshare/
+*.tgz
+.DS_Store

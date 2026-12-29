@@ -1,0 +1,36 @@
+name: Plugin sync
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@10.23.0
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node --test test/sync.spec.mjs
+      - if: runner.os == 'Linux'
+        run: node test/pack.test.mjs && node test/bundle.test.mjs
+      - if: runner.os == 'Linux'
+        run: npm pack
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-share-plugin
+          path: dshshare-*.tgz
+          if-no-files-found: error

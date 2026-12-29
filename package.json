@@ -1,0 +1,55 @@
+{
+  "name": "dshshare",
+  "version": "0.3.0-beta",
+  "private": true,
+  "type": "module",
+  "description": "Sync DeepSeek Harness plugins across your Tailscale devices.",
+  "bin": {
+    "dshshare": "./bin/dshshare.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "docs/CONTRACT.md",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "test": "node test/pack.test.mjs && node test/bundle.test.mjs && node --test test/*.spec.mjs",
+    "doctor": "node bin/dshshare.mjs doctor"
+  },
+  "packageManager": "pnpm@10.23.0+sha512.21c4e5698002ade97e4efe8b8b4a89a8de3c85a37919f957e7a0f30f38fbc5bbdd05980ffe29179b2fb6e6e691242e098d945d1601772cad0fef5fb6411e2a4b",
+  "main": "./lib/host.mjs",
+  "exports": {
+    ".": "./lib/host.mjs",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elchapita43/dsh-share.git"
+  },
+  "bugs": {
+    "url": "https://github.com/elchapita43/dsh-share/issues"
+  },
+  "homepage": "https://github.com/elchapita43/dsh-share#readme"
+}
